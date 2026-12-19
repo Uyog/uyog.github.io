@@ -16,6 +16,8 @@ index.html: page sections and personal details
 styles.css: visual design and responsive layout
 script.js: project content, timeline entries, interactions and scene rendering
 assets/portrait.jpg: personal photograph
+assets/logo.png: original SO personal monogram
+assets/favicon.png: matching browser-tab icon
 assets/three.min.js: Three.js r160 dependency, not authored by portfolio creator
 assets/THREE-LICENSE.txt: third-party license
 
