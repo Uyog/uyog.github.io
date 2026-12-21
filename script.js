@@ -3,20 +3,24 @@ const projects = [
   {
     name: "MicroGuard-12",
     category: "hardware",
-    subtitle: "Electronic power protection module",
-    status: "PCB design",
+    subtitle: "Programmable 12 V electronic fuse",
+    status: "CAD design complete",
     art: "▣",
-    label: "POWER • PROTECTION",
-    desc: "An electronic protection module exploring intelligent power management, fault indication and circuit protection.",
-    tags: ["PCB design", "KiCad", "Power electronics"],
+    label: "CAD-DERIVED PCB • 60 × 40 MM",
+    preview: "projects/microguard-12/board-preview.png",
+    showcase: "projects/microguard-12/index.html",
+    report: "projects/microguard-12/MicroGuard-12_Technical_Report.pdf",
+    desc: "A four-layer power protection module with a programmable eFuse, controlled startup, voltage protection and hardware-driven LED status. Explore the actual PCB design in an interactive 3D walkthrough.",
+    tags: ["KiCad", "Power electronics", "3D visualization"],
     details:
-      "MicroGuard-12 is a hardware development project centred on a 12 V electronic fuse concept. Its design explores voltage and current protection, soft start and LED status indication.",
+      "MicroGuard-12 is a 12 V DC electronic protection module built around the TPS259470L eFuse. The design combines undervoltage and overvoltage qualification, calculated 3.58 A active current limiting, controlled startup, input surge protection, an auxiliary 3.3 V supply and hardware-driven status indication.",
     work: [
-      "Developed a schematic, component selection and PCB layout.",
-      "Prepared design documentation and manufacturing outputs.",
-      "Explored voltage protection and power-path behaviour.",
+      "Designed the schematic and a 60 × 40 mm, four-layer PCB with 37 electrical component placements.",
+      "Calculated voltage thresholds, current limit and soft-start timing; documented component selection and status logic.",
+      "Completed CAD design and prepared manufacturing exports and a detailed engineering report.",
+      "Created an interactive Three.js showcase with component inspection, animated layer separation and seven illustrative operating states.",
     ],
-    note: "Design-stage project; physical prototype performance and manufacturing readiness have not been established.",
+    note: "CAD design and manufacturing exports complete. Independent checks reported zero ERC and DRC errors; physical testing remains pending. The stated 3.58 A is a calculated current-limit setting, not a verified continuous operating rating.",
   },
   {
     name: "VOLTIS-1",
@@ -135,6 +139,19 @@ function tags(list) {
     "</div>"
   );
 }
+function projectVisual(p) {
+  if (p.preview) return '<div class="project-art hardware microguard-art"><img class="board-preview" src="' +
+    p.preview + '" alt="CAD-derived top view of the MicroGuard 12 routed PCB" loading="lazy" decoding="async">' +
+    '<span class="art-label">' + p.label + '</span></div>';
+  return '<div class="project-art ' + p.category + '" aria-hidden="true"><span class="art-icon">' + p.art +
+    '</span><span class="art-line"></span><span class="art-label">' + p.label + '</span></div>';
+}
+function projectActions(p) {
+  const details = '<button class="details" data-project="' + p.name + '">View project details</button>';
+  if (!p.showcase) return details;
+  return '<div class="project-actions"><a class="showcase-link" href="' + p.showcase +
+    '">Explore 3D showcase <span aria-hidden="true">→</span></a>' + details + '</div>';
+}
 function showProjects(filter = "all") {
   projectsEl.innerHTML = projects
     .filter(
@@ -145,14 +162,10 @@ function showProjects(filter = "all") {
     )
     .map(
       (p) =>
-        '<article class="project-card"><div class="project-art ' +
-        p.category +
-        '" aria-hidden="true"><span class="art-icon">' +
-        p.art +
-        '</span><span class="art-line"></span><span class="art-label">' +
-        p.label +
-        '</span></div><div class="project-content"><span class="project-status ' +
-        (p.status === "PCB design" ? "design" : "") +
+        '<article class="project-card' + (p.showcase ? ' has-showcase' : '') + '">' +
+        projectVisual(p) +
+        '<div class="project-content"><span class="project-status ' +
+        (p.status === "PCB design" || p.status === "CAD design complete" ? "design" : "") +
         '">' +
         p.status +
         "</span><h3>" +
@@ -163,9 +176,7 @@ function showProjects(filter = "all") {
         p.desc +
         "</p>" +
         tags(p.tags) +
-        '<button class="details" data-project="' +
-        p.name +
-        '">View project details</button></div></article>',
+        projectActions(p) + '</div></article>',
     )
     .join("");
 }
@@ -200,7 +211,12 @@ projectsEl.addEventListener("click", (e) => {
     p.work.map((x) => "<li>" + x + "</li>").join("") +
     '</ul><p class="dialog-note">' +
     p.note +
-    "</p>";
+    "</p>" +
+    (p.showcase
+      ? '<div class="dialog-project-actions"><a class="showcase-link" href="' + p.showcase +
+        '">Explore interactive 3D showcase <span aria-hidden="true">→</span></a>' +
+        '<a class="report-link" href="' + p.report + '" target="_blank" rel="noopener">Read technical report (PDF) <span aria-hidden="true">↗</span></a></div>'
+      : "");
   dialog.showModal();
 });
 dialog
