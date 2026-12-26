@@ -1,34 +1,10 @@
-# uyog.github.io
+# Sean Mark Uyoga Onyango
 
-Personal portfolio of Sean Mark Uyoga Onyango, showcasing engineering, software development, innovation, academic background and independent projects through an interactive 3D web experience.
+This portfolio uses static HTML, CSS and JavaScript. Open index.html at the site root to view the portfolio. GitHub Pages publishes the contents of this folder.
 
-## MicroGuard 12 showcase
+## Interactive hardware projects
 
-The MicroGuard-12 project card now links directly to the interactive PCB presentation at
-`projects/microguard-12/index.html`. The original technical report and CAD-derived
-board preview are bundled in the same directory. The showcase includes a Portfolio
-return link and works offline as well as on GitHub Pages.
+- [MicroGuard-12](projects/microguard-12/index.html) includes the [Rev B project report](projects/microguard-12/MicroGuard-12_Project_Report.pdf).
+- [VOLTIS-1](projects/voltis-1/index.html) includes the [engineering guide](projects/voltis-1/VOLTIS-1_Design_Guide.pdf).
 
-### Update the existing GitHub Pages site
-
-1. Back up any local changes. Extract this ZIP and copy only the changed files
-   (`script.js`, `styles.css`, `README.md`, `README.txt`, and the
-   `projects/microguard-12/` folder) into your existing local Git repository (the one
-   containing `.git`, connected to `https://github.com/Uyog/uyog.github.io.git`).
-   Keep the existing `.git` folder. This delivery intentionally omits .git.
-2. Open `index.html` locally and check Projects → MicroGuard-12 → Explore 3D showcase.
-3. In PowerShell, from the existing repository root, run:
-
-   ```powershell
-   git status
-   git add script.js styles.css projects/microguard-12 README.md README.txt
-   git diff --cached --stat
-   git commit -m "Add MicroGuard 12 interactive project showcase"
-   git push origin main
-   ```
-
-4. When GitHub Pages finishes its deployment, visit the portfolio and test the
-   project at https://uyog.github.io/projects/microguard-12/index.html.
-   This URL assumes GitHub Pages is configured to serve the main branch root.
-
-The engineering status is CAD design complete; physical prototype validation remains pending.
+Both projects appear under All and Hardware. Each showcase has a return link to the Projects section. The virtual lab uses calculated examples. The public files exclude editable CAD projects.

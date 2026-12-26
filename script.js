@@ -9,36 +9,39 @@ const projects = [
     label: "CAD-DERIVED PCB • 60 × 40 MM",
     preview: "projects/microguard-12/board-preview.png",
     showcase: "projects/microguard-12/index.html",
-    report: "projects/microguard-12/MicroGuard-12_Technical_Report.pdf",
+    report: "projects/microguard-12/index.html#report",
     desc: "A four-layer power protection module with a programmable eFuse, controlled startup, voltage protection and hardware-driven LED status. Explore the actual PCB design in an interactive 3D walkthrough.",
     tags: ["KiCad", "Power electronics", "3D visualization"],
     details:
       "MicroGuard-12 is a 12 V DC electronic protection module built around the TPS259470L eFuse. The design combines undervoltage and overvoltage qualification, calculated 3.58 A active current limiting, controlled startup, input surge protection, an auxiliary 3.3 V supply and hardware-driven status indication.",
     work: [
-      "Designed the schematic and a 60 × 40 mm, four-layer PCB with 37 electrical component placements.",
-      "Calculated voltage thresholds, current limit and soft-start timing; documented component selection and status logic.",
+      "Designed the schematic and a 60 × 40 mm, four-layer PCB with 38 electrical component placements.",
+      "Calculated voltage thresholds, soft-start timing and output discharge through the 2.2 kΩ bleed resistor.",
       "Completed CAD design and prepared manufacturing exports and a detailed engineering report.",
       "Created an interactive Three.js showcase with component inspection, animated layer separation and seven illustrative operating states.",
     ],
-    note: "CAD design and manufacturing exports complete. Independent checks reported zero ERC and DRC errors; physical testing remains pending. The stated 3.58 A is a calculated current-limit setting, not a verified continuous operating rating.",
+    note: "Rev B passed the recorded ERC and DRC checks. The calculated current limit is 3.58 A. Continuous operation still requires thermal testing.",
   },
   {
     name: "VOLTIS-1",
     category: "hardware",
     subtitle: "Intelligent PCB performance analyzer",
-    status: "In development",
+    status: "CAD design complete",
     art: "⌁",
-    label: "MEASURE • ANALYZE",
-    desc: "An instrumentation concept for supplying power to a device under test and observing electrical performance.",
-    tags: ["Instrumentation", "Circuit design", "KiCad"],
+    label: "CAD-DERIVED PCB • 220 × 160 MM",
+    preview: "projects/voltis-1/board-preview.png",
+    showcase: "projects/voltis-1/index.html",
+    report: "projects/voltis-1/index.html#report",
+    desc: "Where does a converter lose power? Explore a four-layer PCB analyzer, then vary the input and output readings in a virtual lab to see how efficiency changes.",
+    tags: ["KiCad", "Instrumentation", "Power electronics"],
     details:
-      "VOLTIS-1 explores an integrated PCB testing instrument with power delivery, sensing, measurement and a local user interface.",
+      "VOLTIS-1 combines a programmable DC source at Port A with an electronic load at Port B. Voltage and current sensing at both ends of the board under test makes it possible to calculate power loss and conversion efficiency.",
     work: [
-      "Structured the project into power, measurement, control and display blocks.",
-      "Developed hierarchical schematics and engineering documentation.",
-      "Investigated component and footprint choices, circuit checks and theoretical calculations.",
+      "Designed ten schematic sections and routed 485 component footprints on a 220 × 160 mm board.",
+      "Combined simultaneous voltage and current sampling with hardware interlocks and thermal monitoring.",
+      "Built an interactive board explorer and a virtual lab with a load protection curve and CSV export.",
     ],
-    note: "Ongoing design work; no claims of completed hardware, calibrated measurement or product certification.",
+    note: "Revision 0.5bu passed the recorded KiCad electrical and layout checks. The virtual lab uses calculated examples. Prototype testing and calibration remain pending.",
   },
   {
     name: "MIDAS",
@@ -140,17 +143,40 @@ function tags(list) {
   );
 }
 function projectVisual(p) {
-  if (p.preview) return '<div class="project-art hardware microguard-art"><img class="board-preview" src="' +
-    p.preview + '" alt="CAD-derived top view of the MicroGuard 12 routed PCB" loading="lazy" decoding="async">' +
-    '<span class="art-label">' + p.label + '</span></div>';
-  return '<div class="project-art ' + p.category + '" aria-hidden="true"><span class="art-icon">' + p.art +
-    '</span><span class="art-line"></span><span class="art-label">' + p.label + '</span></div>';
+  if (p.preview)
+    return (
+      '<div class="project-art hardware microguard-art"><img class="board-preview" src="' +
+      p.preview +
+      '" alt="CAD rendering of the ' +
+      p.name +
+      ' circuit board" loading="lazy" decoding="async">' +
+      '<span class="art-label">' +
+      p.label +
+      "</span></div>"
+    );
+  return (
+    '<div class="project-art ' +
+    p.category +
+    '" aria-hidden="true"><span class="art-icon">' +
+    p.art +
+    '</span><span class="art-line"></span><span class="art-label">' +
+    p.label +
+    "</span></div>"
+  );
 }
 function projectActions(p) {
-  const details = '<button class="details" data-project="' + p.name + '">View project details</button>';
+  const details =
+    '<button class="details" data-project="' +
+    p.name +
+    '">View project details</button>';
   if (!p.showcase) return details;
-  return '<div class="project-actions"><a class="showcase-link" href="' + p.showcase +
-    '">Explore 3D showcase <span aria-hidden="true">→</span></a>' + details + '</div>';
+  return (
+    '<div class="project-actions"><a class="showcase-link" href="' +
+    p.showcase +
+    '">Explore 3D showcase <span aria-hidden="true">→</span></a>' +
+    details +
+    "</div>"
+  );
 }
 function showProjects(filter = "all") {
   projectsEl.innerHTML = projects
@@ -162,10 +188,14 @@ function showProjects(filter = "all") {
     )
     .map(
       (p) =>
-        '<article class="project-card' + (p.showcase ? ' has-showcase' : '') + '">' +
+        '<article class="project-card' +
+        (p.showcase ? " has-showcase" : "") +
+        '">' +
         projectVisual(p) +
         '<div class="project-content"><span class="project-status ' +
-        (p.status === "PCB design" || p.status === "CAD design complete" ? "design" : "") +
+        (p.status === "PCB design" || p.status === "CAD design complete"
+          ? "design"
+          : "") +
         '">' +
         p.status +
         "</span><h3>" +
@@ -176,7 +206,8 @@ function showProjects(filter = "all") {
         p.desc +
         "</p>" +
         tags(p.tags) +
-        projectActions(p) + '</div></article>',
+        projectActions(p) +
+        "</div></article>",
     )
     .join("");
 }
@@ -213,9 +244,12 @@ projectsEl.addEventListener("click", (e) => {
     p.note +
     "</p>" +
     (p.showcase
-      ? '<div class="dialog-project-actions"><a class="showcase-link" href="' + p.showcase +
+      ? '<div class="dialog-project-actions"><a class="showcase-link" href="' +
+        p.showcase +
         '">Explore interactive 3D showcase <span aria-hidden="true">→</span></a>' +
-        '<a class="report-link" href="' + p.report + '" target="_blank" rel="noopener">Read technical report (PDF) <span aria-hidden="true">↗</span></a></div>'
+        '<a class="report-link" href="' +
+        p.report +
+        '" target="_blank" rel="noopener">Read technical report (PDF) <span aria-hidden="true">↗</span></a></div>'
       : "");
   dialog.showModal();
 });

@@ -35,8 +35,6 @@ effects respect the operating system's reduced-motion preference.
 Scroll entrances replay each time an animated item leaves and re-enters the
 viewport in either direction. Privacy settings and all manual controls are unchanged.
 
-MICROGUARD 12
-The first project card includes a CAD-derived image, a direct 3D showcase link,
-project details and a technical report. Keep projects/microguard-12/ intact.
-To update the existing GitHub Pages repository, see the deployment steps in README.md.
-Only the linked showcase and report are included, not editable KiCad or manufacturing files.
+HARDWARE SHOWCASES
+Both project cards link to an interactive board and a PDF through the details panel.
+Preserve the projects/microguard-12 and projects/voltis-1 directories when publishing.
